@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fair and Square Roofing - Alberta Overtime Calculator</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #071b3a;
+      --muted: #5f6f78;
+      --brand: #061b43;
+      --brand2: #f5820b;
+      --brand3: #f3c400;
+      --danger: #b91c1c;
+      --warn: #92400e;
+      --line: #c9d3d6;
+      --soft: #eef4f5;
+      --silver: #b8c4c7;
+      --charcoal: #324b55;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #061b43 0%, #071b3a 52%, #324b55 100%);
+      color: #fff;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce6e8;
+      max-width: 820px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: 3px solid rgba(245,130,11,0.24);
+      border-color: var(--brand2);
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 750px) {
+      .hours-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .day-box label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .primary { background: linear-gradient(135deg, var(--brand2), var(--brand3)); color: #061b43; }
+    .secondary { background: #dce6e8; color: #061b43; }
+    .danger { background: #fee2e2; color: var(--danger); }
+
+    .result-main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .result-main { grid-template-columns: 1fr; }
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fafafa;
+    }
+
+    .metric .num {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 2px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .notice {
+      padding: 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+    }
+
+    .notice.good { background: var(--soft); border-color: var(--silver); }
+    .notice.warn { background: #fffbeb; border-color: #fde68a; color: var(--warn); }
+    .notice.bad { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    th {
+      background: #eef4f5;
+      color: #061b43;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .rule-box {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .rule-box strong { color: #111827; }
+
+    .print-only { display: none; }
+
+    @media print {
+      body { background: #fff; }
+      .actions, .no-print { display: none !important; }
+      .card, .hero { box-shadow: none; }
+      .print-only { display: block; }
+      .wrap { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#f5820b,#f3c400);display:grid;place-items:center;color:#061b43;font-weight:900;font-size:24px;box-shadow:0 10px 24px rgba(0,0,0,0.22);">FS</div>
+        <div>
+          <div style="font-size:13px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:#f3c400;">Fair and Square Roofing</div>
+          <h1>Overtime Checker</h1>
+        </div>
+      </div>
+      <p>Alberta-focused calculator for regular hours, overtime hours, general holiday pay checks, and common roofing schedule questions. This is a practical guide, not legal advice.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Employee + Week Info</h2>
+
+        <div class="form-row">
+          <label for="employeeName">Employee name</label>
+          <input id="employeeName" placeholder="Example: Buddy" />
+        </div>
+
+        <div class="form-row">
+          <label for="employmentType">Full-time or part-time?</label>
+          <select id="employmentType">
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="casual">Casual / irregular</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="regularRate">Regular hourly rate</label>
+          <input id="regularRate" type="number" min="0" step="0.01" placeholder="Example: 28" />
+        </div>
+
+        <div class="form-row">
+          <label for="province">Rules being used</label>
+          <select id="province">
+            <option value="alberta">Alberta Employment Standards - common Edmonton roofing use</option>
+            <option value="federal">Federal Labour Standards - only federally regulated workplaces</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="averaging">Valid averaging arrangement?</label>
+          <select id="averaging">
+            <option value="no">No / not sure</option>
+            <option value="yes">Yes, written averaging arrangement exists</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="industry">Industry / exception</label>
+          <select id="industry">
+            <option value="roofing">Normal roofing / construction</option>
+            <option value="road">Road construction or road maintenance</option>
+            <option value="highway">Highway or railway construction</option>
+            <option value="trucking">Trucking / driver-specific role</option>
+            <option value="other">Other / unknown</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Enter Hours Worked</h2>
+        <div class="hours-grid">
+          <div class="day-box"><label>Mon</label><input id="mon" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Tue</label><input id="tue" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Wed</label><input id="wed" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Thu</label><input id="thu" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Fri</label><input id="fri" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Sat</label><input id="sat" type="number" min="0" step="0.25" value="0" /></div>
+          <div class="day-box"><label>Sun</label><input id="sun" type="number" min="0" step="0.25" value="0" /></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" onclick="calculate()">Calculate overtime</button>
+          <button class="secondary" onclick="loadExample('fourTens')">Example: 4 × 10s</button>
+          <button class="secondary" onclick="loadExample('threeTens')">Example: 3 × 10s</button>
+          <button class="danger" onclick="resetForm()">Clear</button>
+        </div>
+
+        <div class="rule-box">
+          <strong>Alberta default:</strong> overtime is hours over 8 per day or over 44 per week, whichever gives the employee more overtime hours. Full-time vs part-time does not remove daily overtime.
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>3. Results</h2>
+      <div id="resultArea">
+        <p class="small">Enter hours and click calculate.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>4. General Holiday Pay Checker</h2>
+
+      <div class="grid">
+        <div>
+          <div class="form-row">
+            <label for="worked30">Worked 30 days in previous 12 months?</label>
+            <select id="worked30">
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="missedBeforeAfter">Missed scheduled day before/after without approval?</label>
+            <select id="missedBeforeAfter">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="workedHoliday">Worked on the holiday?</label>
+            <select id="workedHoliday">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-row">
+            <label for="regularDay">Holiday was regular workday?</label>
+            <select id="regularDay">
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unknown">Use 5 of 9 test / not sure</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="sameWeekdayCount">Times worked that weekday in previous 9 weeks</label>
+            <input id="sameWeekdayCount" type="number" min="0" max="9" step="1" placeholder="Example: 5" />
+          </div>
+
+          <div class="actions">
+            <button class="primary" onclick="checkHolidayPay()">Check holiday pay</button>
+            <button class="secondary" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="holidayResult" class="rule-box">
+        Alberta general holiday basics: usually 30 workdays in the previous 12 months, did not miss the scheduled day before/after without approval, and regular-day status may use the 5 of 9 weekday test for irregular schedules.
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>Plain-English Rule Summary</h2>
+      <div class="rule-box">
+        <p><strong>Does the employee choose daily overtime or weekly overtime?</strong><br>No. The employer calculates both and uses the one that gives the employee more overtime hours.</p>
+        <p><strong>Does part-time status change overtime?</strong><br>No. A part-time employee who works 10 hours in a day can still trigger daily overtime.</p>
+        <p><strong>When is it 1.5x?</strong><br>Alberta overtime is normally 1.5x. Working on a general holiday can also trigger 1.5x rules depending on whether it was a regular workday.</p>
+        <p><strong>When is it 2.0x?</strong><br>Alberta Employment Standards does not normally require automatic 2.0x double-time. Double-time usually comes from a company policy, employment contract, union agreement, or special arrangement.</p>
+        <p><strong>Roofing / construction:</strong><br>Normal construction employees in Alberta generally still follow the 8 hours/day or 44 hours/week rule. Do not assume 10-hour days are regular pay unless there is a valid averaging arrangement or a specific exception that actually applies.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    const dayLabels = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+    function money(value) {
+      if (isNaN(value) || value === null) return '$0.00';
+      return '$' + Number(value).toFixed(2);
+    }
+
+    function getHours() {
+      return days.map(id => Math.max(0, parseFloat(document.getElementById(id).value) || 0));
+    }
+
+    function getThresholds() {
+      const province = document.getElementById('province').value;
+      const industry = document.getElementById('industry').value;
+      const averaging = document.getElementById('averaging').value;
+
+      let daily = 8;
+      let weekly = 44;
+      let note = 'Using Alberta default 8/day or 44/week rule.';
+
+      if (province === 'federal') {
+        daily = 8;
+        weekly = 40;
+        note = 'Using federal default 8/day or 40/week rule. Only use this for federally regulated workplaces.';
+      }
+
+      if (province === 'alberta' && industry === 'road') {
+        daily = 10;
+        weekly = 44;
+        note = 'Using Alberta road construction / road maintenance general threshold of 10/day or 44/week.';
+      }
+
+      if (province === 'alberta' && industry === 'highway') {
+        daily = 10;
+        weekly = 44;
+        note = 'Highway / railway construction can have special rules. This tool uses a rough 10/day and 44/week check, but confirm the exact role before relying on it.';
+      }
+
+      if (province === 'alberta' && industry === 'trucking') {
+        daily = 10;
+        weekly = 50;
+        note = 'Trucking and driver roles can have different rules. This tool uses a rough check only; confirm the exact driver category before relying on it.';
+      }
+
+      if (averaging === 'yes') {
+        note += ' A written averaging arrangement is selected, so daily overtime may be handled differently. This calculator still shows the standard daily/weekly check so management can flag it.';
+      }
+
+      return { daily, weekly, note };
+    }
+
+    function calculate() {
+      const hours = getHours();
+      const rate = parseFloat(document.getElementById('regularRate').value) || 0;
+      const name = document.getElementById('employeeName').value.trim() || 'Employee';
+      const employmentType = document.getElementById('employmentType').value;
+      const averaging = document.getElementById('averaging').value;
+      const industry = document.getElementById('industry').value;
+      const thresholds = getThresholds();
+
+      const total = hours.reduce((a, b) => a + b, 0);
+      const dailyOT = hours.reduce((sum, h) => sum + Math.max(0, h - thresholds.daily), 0);
+      const weeklyOT = Math.max(0, total - thresholds.weekly);
+      const overtime = Math.max(dailyOT, weeklyOT);
+      const regular = Math.max(0, total - overtime);
+      const regularPay = regular * rate;
+      const overtimePay = overtime * rate * 1.5;
+      const totalPay = regularPay + overtimePay;
+
+      let rows = hours.map((h, i) => {
+        const dayOt = Math.max(0, h - thresholds.daily);
+        return `<tr><td>${dayLabels[i]}</td><td>${h.toFixed(2)}</td><td>${dayOt.toFixed(2)}</td></tr>`;
+      }).join('');
+
+      let warning = '';
+      if (averaging === 'yes') {
+        warning += `<div class="notice warn"><strong>Averaging arrangement selected:</strong> make sure there is a valid written arrangement. If there is not, use the standard overtime result above.</div>`;
+      }
+      if (industry !== 'roofing') {
+        warning += `<div class="notice warn"><strong>Industry exception selected:</strong> special-industry rules are role-specific. Confirm the actual job category before relying on the result.</div>`;
+      }
+      if (overtime > 0) {
+        warning += `<div class="notice bad"><strong>Overtime triggered:</strong> ${name} has ${overtime.toFixed(2)} overtime hour(s) based on the greater of daily overtime or weekly overtime.</div>`;
+      } else {
+        warning += `<div class="notice good"><strong>No overtime triggered by this calculator:</strong> based on the selected thresholds.</div>`;
+      }
+
+      document.getElementById('resultArea').innerHTML = `
+        <div class="result-main">
+          <div class="metric"><div class="num">${total.toFixed(2)}</div><div class="label">Total hours</div></div>
+          <div class="metric"><div class="num">${regular.toFixed(2)}</div><div class="label">Regular hours</div></div>
+          <div class="metric"><div class="num">${overtime.toFixed(2)}</div><div class="label">Overtime hours</div></div>
+        </div>
+        <div class="result-main">
+          <div class="metric"><div class="num">${money(regularPay)}</div><div class="label">Regular pay</div></div>
+          <div class="metric"><div class="num">${money(overtimePay)}</div><div class="label">Overtime pay at 1.5x</div></div>
+          <div class="metric"><div class="num">${money(totalPay)}</div><div class="label">Estimated gross pay</div></div>
+        </div>
+        ${warning}
+        <div class="rule-box">
+          <strong>Employee type:</strong> ${employmentType}<br>
+          <strong>Daily threshold used:</strong> over ${thresholds.daily} hours/day<br>
+          <strong>Weekly threshold used:</strong> over ${thresholds.weekly} hours/week<br>
+          <strong>Daily OT check:</strong> ${dailyOT.toFixed(2)} hour(s)<br>
+          <strong>Weekly OT check:</strong> ${weeklyOT.toFixed(2)} hour(s)<br>
+          <strong>Result used:</strong> greater amount = ${overtime.toFixed(2)} overtime hour(s)<br><br>
+          ${thresholds.note}
+        </div>
+        <table>
+          <thead><tr><th>Day</th><th>Hours worked</th><th>Daily overtime flag</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function checkHolidayPay() {
+      const worked30 = document.getElementById('worked30').value;
+      const missed = document.getElementById('missedBeforeAfter').value;
+      const workedHoliday = document.getElementById('workedHoliday').value;
+      const regularDay = document.getElementById('regularDay').value;
+      const weekdayCount = parseInt(document.getElementById('sameWeekdayCount').value, 10);
+
+      let messages = [];
+      let statusClass = 'good';
+
+      if (worked30 === 'no') {
+        messages.push('Likely not eligible: employee has not worked 30 workdays in the previous 12 months.');
+        statusClass = 'bad';
+      } else if (worked30 === 'unknown') {
+        messages.push('Need to verify whether the employee worked 30 workdays in the previous 12 months.');
+        statusClass = 'warn';
+      } else {
+        messages.push('Passes the basic 30-workday check.');
+      }
+
+      if (missed === 'yes') {
+        messages.push('Problem: employee missed the scheduled day before or after the holiday without approval. This can remove holiday-pay eligibility.');
+        statusClass = 'bad';
+      } else if (missed === 'unknown') {
+        messages.push('Need to verify whether they missed the scheduled day before or after the holiday without approval.');
+        if (statusClass !== 'bad') statusClass = 'warn';
+      } else {
+        messages.push('No missed-before/after issue selected.');
+      }
+
+      let regularDayText = '';
+      if (regularDay === 'yes') {
+        regularDayText = 'Holiday is marked as a regular workday.';
+      } else if (regularDay === 'no') {
+        regularDayText = 'Holiday is marked as not a regular workday.';
+      } else {
+        if (!isNaN(weekdayCount)) {
+          if (weekdayCount >= 5) {
+            regularDayText = 'Using the 5 of 9 test, this likely counts as a regular workday.';
+          } else {
+            regularDayText = 'Using the 5 of 9 test, this likely does not count as a regular workday.';
+          }
+        } else {
+          regularDayText = 'Regular workday status is unknown. For irregular schedules, count whether they worked that weekday at least 5 times in the previous 9 weeks.';
+          if (statusClass !== 'bad') statusClass = 'warn';
+        }
+      }
+      messages.push(regularDayText);
+
+      if (workedHoliday === 'yes') {
+        messages.push('If the employee worked the holiday, Alberta usually uses 1.5x for hours worked, with extra holiday-pay handling depending on whether it was a regular workday.');
+      } else {
+        messages.push('If the employee did not work the holiday and qualifies, holiday pay is generally based on average daily wage.');
+      }
+
+      document.getElementById('holidayResult').className = 'notice ' + statusClass;
+      document.getElementById('holidayResult').innerHTML = '<strong>Holiday pay result:</strong><br>' + messages.map(m => '• ' + m).join('<br>');
+    }
+
+    function loadExample(type) {
+      resetHoursOnly();
+      if (type === 'fourTens') {
+        document.getElementById('mon').value = 10;
+        document.getElementById('tue').value = 10;
+        document.getElementById('wed').value = 10;
+        document.getElementById('thu').value = 10;
+      }
+      if (type === 'threeTens') {
+        document.getElementById('mon').value = 10;
+        document.getElementById('tue').value = 10;
+        document.getElementById('wed').value = 10;
+        document.getElementById('employmentType').value = 'part-time';
+      }
+      calculate();
+    }
+
+    function resetHoursOnly() {
+      days.forEach(id => document.getElementById(id).value = 0);
+    }
+
+    function resetForm() {
+      document.getElementById('employeeName').value = '';
+      document.getElementById('employmentType').value = 'full-time';
+      document.getElementById('regularRate').value = '';
+      document.getElementById('province').value = 'alberta';
+      document.getElementById('averaging').value = 'no';
+      document.getElementById('industry').value = 'roofing';
+      resetHoursOnly();
+      document.getElementById('resultArea').innerHTML = '<p class="small">Enter hours and click calculate.</p>';
+    }
+  </script>
+</body>
+</html>
